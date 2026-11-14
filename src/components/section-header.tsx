@@ -1,10 +1,10 @@
 export function SectionHeader({ title, description }: { title: string; description?: string }) {
   return (
     <div className="mb-8">
-      <h2 className="text-[28px] sm:text-[34px] md:text-[36px] font-bold leading-[1.25] tracking-tight text-[#1a1a1a] m-0">
+      <h2 className="text-2xl sm:text-3xl md:text-4xl font-bold tracking-tight text-[#1a1a1a] leading-tight m-0">
         {title}
       </h2>
-      {description && <p className="mt-2 text-[15px] sm:text-[16px] leading-[1.5] text-[#757575] m-0">{description}</p>}
+      {description && <p className="mt-2 text-sm sm:text-base leading-relaxed text-[#757575] max-w-prose m-0">{description}</p>}
     </div>
   );
 }

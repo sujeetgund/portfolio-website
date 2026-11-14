@@ -130,32 +130,28 @@ export const projectsData: Project[] = [
 
 export const skillsData: SkillCategory[] = [
   {
-    category: "Languages & Databases",
-    skills: ["Python", "TypeScript", "PostgreSQL", "MongoDB"],
-  },
-  {
-    category: "AI/ML",
+    category: "AI & Agentic Systems",
     skills: [
       "LangGraph",
-      "LangChain",
+      "Agentic AI",
       "RAG Systems",
       "pgvector",
+      "LangChain",
       "PyTorch",
       "NLP",
-      "Agentic AI",
     ],
   },
   {
-    category: "Backend & Infrastructure",
-    skills: [
-      "FastAPI",
-      "Next.js",
-      "Docker",
-      "BullMQ",
-      "AWS",
-      "GCP",
-      "GitHub Actions",
-    ],
+    category: "Databases & Vector Storage",
+    skills: ["PostgreSQL", "pgvector", "MongoDB"],
+  },
+  {
+    category: "Backend & Runtime",
+    skills: ["FastAPI", "Python", "BullMQ", "Next.js"],
+  },
+  {
+    category: "Cloud, DevOps & Languages",
+    skills: ["Docker", "AWS", "GCP", "GitHub Actions", "TypeScript"],
   },
 ];
 
@@ -204,6 +200,7 @@ export const educationData: Education[] = [
 
 export const navLinks: NavLink[] = [
   { label: "Home", href: "/" },
+  { label: "Experience", href: "/#experience" },
   { label: "Projects", href: "/#projects" },
   { label: "Skills", href: "/#skills" },
   { label: "Certifications", href: "/#certifications" },

@@ -32,7 +32,7 @@ export const metadata: Metadata = {
 
 export default function AllProjectsPage() {
   return (
-    <div className="flex min-h-dvh flex-col bg-[#ffffff] text-[#1a1a1a] relative font-body overflow-x-hidden">
+    <div className="flex min-h-dvh flex-col bg-[#000000] text-[#ffffff] relative font-body overflow-x-hidden">
       <Navbar />
       <main className="flex-1 w-full">
         <ProjectsPage />

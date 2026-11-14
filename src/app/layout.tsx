@@ -2,15 +2,10 @@ import type { Metadata } from "next";
 import "./globals.css";
 import { Toaster } from "@/components/ui/toaster";
 import { Inter } from "next/font/google";
-import { Newsreader } from "next/font/google";
 import { siteConfig } from "@/lib/data";
 import { GoogleTagManager } from "@next/third-parties/google";
 
 const inter = Inter({ subsets: ["latin"], variable: "--font-inter" });
-const newsreader = Newsreader({
-  subsets: ["latin"],
-  variable: "--font-newsreader",
-});
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteConfig.siteUrl),
@@ -49,7 +44,7 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`!scroll-smooth ${inter.variable} ${newsreader.variable}`}
+      className={`!scroll-smooth ${inter.variable}`}
     >
       <GoogleTagManager gtmId="GTM-P2ZJJ7SG" />
       <body className="font-body antialiased">

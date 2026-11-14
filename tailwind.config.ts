@@ -18,7 +18,6 @@ export default {
     extend: {
       fontFamily: {
         body: ['var(--font-inter)', 'sans-serif'],
-        headline: ['var(--font-newsreader)', 'serif'],
         code: ['monospace'],
       },
       colors: {

@@ -63,25 +63,25 @@ const extractText = (node: any): string => {
 const components = {
   h2: (props: any) => (
     <h2
-      className="text-[20px] sm:text-[24px] md:text-[28px] font-bold mt-10 mb-5 text-[#1a1a1a] tracking-tight border-b border-[#e5e5e5] pb-3"
+      className="text-xl sm:text-2xl md:text-[26px] font-bold mt-10 mb-4 text-[#1a1a1a] tracking-tight border-b border-[#e5e5e5] pb-3"
       {...props}
     />
   ),
   h3: (props: any) => (
-    <h3 className="text-[17px] sm:text-[19px] md:text-[20px] font-bold mt-8 mb-4 text-[#1a1a1a]" {...props} />
+    <h3 className="text-lg sm:text-xl font-bold mt-8 mb-3 text-[#1a1a1a] tracking-tight" {...props} />
   ),
   p: (props: any) => (
-    <p className="text-[15px] sm:text-[16px] leading-[1.7] text-[#333333] mb-6" {...props} />
+    <p className="text-base leading-relaxed text-[#333333] mb-6" {...props} />
   ),
   ul: (props: any) => (
     <ul
-      className="list-disc pl-6 mb-6 text-[15px] sm:text-[16px] leading-[1.7] text-[#333333] space-y-2"
+      className="list-disc pl-6 mb-6 text-base leading-relaxed text-[#333333] space-y-2"
       {...props}
     />
   ),
   ol: (props: any) => (
     <ol
-      className="list-decimal pl-6 mb-6 text-[15px] sm:text-[16px] leading-[1.7] text-[#333333] space-y-2"
+      className="list-decimal pl-6 mb-6 text-base leading-relaxed text-[#333333] space-y-2"
       {...props}
     />
   ),
@@ -105,14 +105,14 @@ const components = {
   table: (props: any) => (
     <div className="my-8 overflow-x-auto rounded-[8px] border border-[#e0e0e0] shadow-sm">
       <table
-        className="w-full text-left text-[14px] border-collapse bg-[#ffffff]"
+        className="w-full text-left text-sm border-collapse bg-[#ffffff]"
         {...props}
       />
     </div>
   ),
   thead: (props: any) => (
     <thead
-      className="bg-[#1a1a1a] text-[#ffffff] font-bold uppercase tracking-wider text-[12px]"
+      className="bg-[#1a1a1a] text-[#ffffff] font-bold uppercase tracking-wider text-xs"
       {...props}
     />
   ),
@@ -133,7 +133,7 @@ const components = {
   ),
   pre: (props: any) => (
     <pre
-      className="bg-[#1a1a1a] text-[#ffffff] p-3.5 sm:p-5 rounded-[6px] overflow-x-auto mb-6 text-[13px] sm:text-[14px] border border-[#333333] shadow-md"
+      className="bg-[#1a1a1a] text-[#ffffff] p-3.5 sm:p-5 rounded-[6px] overflow-x-auto mb-6 text-xs sm:text-sm border border-[#333333] shadow-md font-mono"
       {...props}
     />
   ),
@@ -159,7 +159,7 @@ const components = {
 
     return (
       <code
-        className="bg-[#f0f4eb] text-[#2b4c03] font-body font-semibold text-[13.5px] px-2 py-0.5 rounded-[3px] border border-[#d2e8b8] inline-block my-0.5"
+        className="bg-[#f0f4eb] text-[#2b4c03] font-body font-semibold text-xs sm:text-sm px-2 py-0.5 rounded-[3px] border border-[#d2e8b8] inline-block my-0.5"
         {...props}
       >
         {children}
@@ -203,29 +203,29 @@ export default async function ProjectPage({
         <div className="max-w-[800px] mx-auto w-full flex flex-col items-start">
           <Link
             href="/#projects"
-            className="text-[#ffffff] hover:text-[#76b900] text-[14px] sm:text-[15px] font-bold inline-flex items-center transition-colors mb-6 sm:mb-8 md:mb-12"
+            className="text-[#ffffff] hover:text-[#76b900] text-sm font-semibold inline-flex items-center transition-colors mb-6 sm:mb-8 md:mb-12"
           >
             <ArrowLeft className="mr-2 h-4 w-4" />
             Back to Projects
           </Link>
 
-          <h1 className="text-[26px] sm:text-[36px] md:text-[48px] font-bold leading-[1.2] tracking-tight mb-2">
+          <h1 className="text-3xl sm:text-4xl md:text-5xl font-extrabold tracking-tight mb-3">
             {project.title}
           </h1>
 
           {project.tagline && (
-            <p className="text-[14px] sm:text-[16px] md:text-[18px] font-normal italic text-[#a1a1aa] mb-4 sm:mb-6">
+            <p className="text-base sm:text-lg font-normal italic text-[#a1a1aa] mb-4 sm:mb-6">
               {project.tagline}
             </p>
           )}
 
-          <div className="text-[14px] sm:text-[16px] md:text-[18px] leading-[1.65] text-[rgba(255,255,255,0.75)] mb-6 sm:mb-8">
+          <div className="text-base sm:text-lg leading-relaxed text-[rgba(255,255,255,0.75)] mb-6 sm:mb-8 max-w-prose">
             <ReactMarkdown
               components={{
                 strong: ({ node, ...props }) => (
-                  <strong
+                  <span
                     {...props}
-                    className="font-bold text-[#86efac] px-0.5"
+                    className="inline-flex items-center font-semibold text-xs sm:text-sm text-[#76b900] bg-[#141417] border border-[#27272a] px-2 py-0.5 rounded-[2px] tabular-nums mx-0.5 shadow-sm"
                   />
                 ),
                 p: ({ node, ...props }) => <span {...props} />,
@@ -241,9 +241,9 @@ export default async function ProjectPage({
                 href={project.github}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="bg-[#1a1a1a] text-[#ffffff] hover:bg-[#333333] border border-[#5e5e5e] text-[14px] sm:text-[15px] font-bold px-[20px] sm:px-[24px] py-[10px] sm:py-[8px] rounded-[4px] transition-colors inline-flex items-center justify-center"
+                className="bg-[#1a1a1a] text-[#ffffff] hover:bg-[#333333] border border-[#5e5e5e] text-xs sm:text-sm font-semibold px-5 py-2.5 rounded-[4px] transition-colors inline-flex items-center justify-center"
               >
-                <VscGithub className="mr-2 h-5 w-5 text-[#76b900]" />
+                <VscGithub className="mr-2 h-4 w-4 text-[#76b900]" />
                 See Code
               </a>
             )}
@@ -252,9 +252,9 @@ export default async function ProjectPage({
                 href={project.live}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="bg-[#76b900] text-[#ffffff] hover:bg-[#5a8d00] text-[14px] sm:text-[15px] font-bold px-[20px] sm:px-[24px] py-[10px] sm:py-[8px] rounded-[4px] transition-colors inline-flex items-center justify-center"
+                className="bg-[#76b900] text-[#000000] hover:bg-[#5a8d00] text-xs sm:text-sm font-semibold px-5 py-2.5 rounded-[4px] transition-colors inline-flex items-center justify-center"
               >
-                <RxExternalLink className="mr-2 h-5 w-5" />
+                <RxExternalLink className="mr-2 h-4 w-4" />
                 Live Demo
               </a>
             )}
@@ -267,11 +267,11 @@ export default async function ProjectPage({
         {/* Tech Stack Banner */}
         {project.tech && project.tech.length > 0 && (
           <div className="flex flex-wrap gap-2 mb-8 sm:mb-10 p-4 sm:p-6 bg-[#f8f9fa] border border-[#e2e8f0] rounded-[6px] shadow-sm">
-            <span className="font-bold text-[#1a1a1a] mr-2 text-[14px] sm:text-[15px] self-center">Tech Stack:</span>
+            <span className="font-bold text-[#1a1a1a] mr-2 text-xs sm:text-sm self-center">Tech Stack:</span>
             {project.tech.map((tech: string, index: number) => (
               <span
                 key={index}
-                className="text-[#1a1a1a] text-[12px] sm:text-[13px] font-bold bg-[#ffffff] border border-[#cbd5e1] px-2.5 py-1 rounded-[4px]"
+                className="text-[#1a1a1a] text-xs font-semibold bg-[#ffffff] border border-[#cbd5e1] px-2.5 py-1 rounded-[4px]"
               >
                 {tech}
               </span>

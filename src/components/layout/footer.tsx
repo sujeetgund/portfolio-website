@@ -22,14 +22,14 @@ export function Footer() {
           <div className="flex flex-col gap-2.5 max-w-[640px]">
             <Link
               href="/"
-              className="text-[20px] font-extrabold tracking-tight text-[#ffffff] uppercase select-none w-fit hover:text-[#76b900] transition-colors"
+              className="text-lg sm:text-xl font-extrabold tracking-tight text-[#ffffff] uppercase select-none w-fit hover:text-[#76b900] transition-colors"
             >
               Sujeet Gund
             </Link>
-            <h2 className="text-[26px] sm:text-[32px] md:text-[36px] font-extrabold tracking-tight text-[#ffffff] m-0">
+            <h2 className="text-2xl sm:text-3xl md:text-4xl font-extrabold tracking-tight text-[#ffffff] m-0">
               Let&apos;s build something intelligent.
             </h2>
-            <p className="text-[14px] text-[#a1a1aa] leading-[1.6] m-0">
+            <p className="text-sm sm:text-base text-[#a1a1aa] leading-relaxed max-w-prose m-0">
               Agentic AI Engineer specializing in production RAG systems,
               real-time voice architectures, and multi-agent graph
               orchestration.
@@ -62,7 +62,7 @@ export function Footer() {
               }
               target="_blank"
               rel="noopener noreferrer"
-              className="bg-[#76b900] text-[#000000] hover:bg-[#5a8d00] text-[15px] font-extrabold px-6 py-3 h-[46px] rounded-[6px] transition-all inline-flex items-center justify-center gap-2 shadow-lg hover:shadow-[#76b900]/20"
+              className="bg-[#76b900] text-[#000000] hover:bg-[#5a8d00] text-sm sm:text-base font-bold px-6 py-3 h-[46px] rounded-[6px] transition-all inline-flex items-center justify-center gap-2 shadow-lg hover:shadow-[#76b900]/20"
             >
               Let&apos;s Connect
               <ArrowUpRight className="h-4.5 w-4.5" />
@@ -71,14 +71,14 @@ export function Footer() {
         </div>
 
         {/* Bottom Bar: Copyright & Back to Top */}
-        <div className="flex flex-col sm:flex-row items-center justify-between gap-4 text-[13px] text-[#71717a]">
+        <div className="flex flex-col sm:flex-row items-center justify-between gap-4 text-xs sm:text-sm text-[#a1a1aa]">
           <p className="m-0">
             &copy; {new Date().getFullYear()} Sujeet Gund. All rights reserved.
           </p>
 
           <button
             onClick={scrollToTop}
-            className="inline-flex items-center gap-2 text-[13px] font-semibold text-[#a1a1aa] hover:text-[#76b900] transition-colors focus:outline-none cursor-pointer"
+            className="inline-flex items-center gap-2 text-xs sm:text-sm font-semibold text-[#a1a1aa] hover:text-[#76b900] transition-colors focus:outline-none cursor-pointer"
             aria-label="Scroll back to top"
           >
             <span>Back to top</span>

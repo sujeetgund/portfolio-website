@@ -60,7 +60,7 @@ export function OpenToWorkModal() {
       <div className="flex items-center justify-between mb-3">
         <div className="flex items-center gap-2">
           <span className="w-2 h-2 bg-[#76b900]" />
-          <h3 className="text-[16px] font-bold text-[#ffffff] m-0 tracking-tight">
+          <h3 className="text-base font-bold text-[#ffffff] m-0 tracking-tight">
             Let&apos;s Connect
           </h3>
         </div>
@@ -74,7 +74,7 @@ export function OpenToWorkModal() {
       </div>
 
       {/* Short natural copy */}
-      <p className="text-[13.5px] leading-[1.5] text-[#a1a1aa] mb-4 m-0">
+      <p className="text-sm leading-normal text-[#a1a1aa] mb-4 m-0">
         Building an AI product or looking to hire a GenAI Engineer? Drop a
         message.
       </p>
@@ -83,7 +83,7 @@ export function OpenToWorkModal() {
       <div className="flex items-center gap-2">
         <button
           onClick={() => handleConnect("email")}
-          className="flex-1 bg-[#76b900] text-[#ffffff] hover:bg-[#5a8d00] font-bold text-[13px] h-[38px] rounded-[6px] flex items-center justify-center transition-colors focus:outline-none"
+          className="flex-1 bg-[#76b900] text-[#ffffff] hover:bg-[#5a8d00] font-semibold text-xs sm:text-sm h-[38px] rounded-[6px] flex items-center justify-center transition-colors focus:outline-none"
         >
           <Mail className="w-3.5 h-3.5 mr-1.5" />
           Email
@@ -91,7 +91,7 @@ export function OpenToWorkModal() {
 
         <button
           onClick={() => handleConnect("linkedin")}
-          className="flex-1 bg-[#1a1a1a] text-[#ffffff] hover:bg-[#262626] border border-[#333333] font-bold text-[13px] h-[38px] rounded-[6px] flex items-center justify-center transition-colors focus:outline-none"
+          className="flex-1 bg-[#1a1a1a] text-[#ffffff] hover:bg-[#262626] border border-[#333333] font-semibold text-xs sm:text-sm h-[38px] rounded-[6px] flex items-center justify-center transition-colors focus:outline-none"
         >
           <ImLinkedin className="w-3.5 h-3.5 mr-1.5 text-[#0077b5]" />
           LinkedIn
