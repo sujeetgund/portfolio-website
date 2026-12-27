@@ -7,6 +7,7 @@ import { LuArrowUpRight } from "react-icons/lu";
 import { VscGithub } from "react-icons/vsc";
 import { RxExternalLink } from "react-icons/rx";
 import ReactMarkdown from "react-markdown";
+import { MDXRemote } from "next-mdx-remote/rsc";
 import remarkGfm from "remark-gfm";
 import remarkMath from "remark-math";
 import rehypeHighlight from "rehype-highlight";
@@ -23,6 +24,8 @@ import { ProjectMetrics } from "@/components/project-metrics";
 import { ZoomableImage } from "@/components/ui/zoomable-image";
 import { SparkleStar } from "@/components/motion/orbital-graphics";
 import { Footer } from "@/components/layout/footer";
+import { AgentTraceSimulator } from "@/components/mdx/agent-trace-simulator";
+import { TechCallout } from "@/components/mdx/tech-callout";
 
 export async function generateStaticParams() {
   return projectsData.map((project) => ({
@@ -325,13 +328,20 @@ export default async function ProjectPage({
           )}
 
           <article className="prose prose-lg max-w-none">
-            <ReactMarkdown
-              remarkPlugins={[remarkGfm, remarkMath]}
-              rehypePlugins={[rehypeHighlight, rehypeKatex]}
-              components={components}
-            >
-              {mdxSource}
-            </ReactMarkdown>
+            <MDXRemote
+              source={mdxSource}
+              options={{
+                mdxOptions: {
+                  remarkPlugins: [remarkGfm, remarkMath],
+                  rehypePlugins: [rehypeHighlight, rehypeKatex],
+                },
+              }}
+              components={{
+                ...components,
+                AgentTraceSimulator,
+                TechCallout,
+              }}
+            />
           </article>
 
           {/* Next Case Study Navigation Card */}
