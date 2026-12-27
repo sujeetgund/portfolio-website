@@ -87,6 +87,7 @@ export interface Certification {
   issuer: string;
   date: string; // YYYY-MM-DD
   url: string;
+  highlight?: string;
 }
 
 export interface Education {

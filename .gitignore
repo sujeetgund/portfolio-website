@@ -46,3 +46,5 @@ skills-lock.json
 
 # custom ignores
 .ignore/
+# Playwright CLI output (may contain credentials)
+.playwright-cli/

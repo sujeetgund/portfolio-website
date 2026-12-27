@@ -3,6 +3,7 @@ import path from "path";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ArrowLeft } from "lucide-react";
+import { LuArrowUpRight } from "react-icons/lu";
 import { VscGithub } from "react-icons/vsc";
 import { RxExternalLink } from "react-icons/rx";
 import ReactMarkdown from "react-markdown";
@@ -20,6 +21,8 @@ import type { Metadata } from "next";
 import { projectsData } from "@/lib/data";
 import { ProjectMetrics } from "@/components/project-metrics";
 import { ZoomableImage } from "@/components/ui/zoomable-image";
+import { SparkleStar } from "@/components/motion/orbital-graphics";
+import { Footer } from "@/components/layout/footer";
 
 export async function generateStaticParams() {
   return projectsData.map((project) => ({
@@ -97,13 +100,13 @@ const components = {
   ),
   blockquote: (props: any) => (
     <blockquote
-      className="my-6 border-l-4 border-[#76b900] bg-[#f8faf6] px-5 py-3.5 rounded-r-[4px] text-[#222222] italic leading-[1.6] [&_p]:m-0 [&_p]:mb-0 [&_p]:p-0"
+      className="my-6 border-l-4 border-[#76b900] bg-[#f7fee7] px-5 py-3.5 rounded-r-[4px] text-[#1a1a1a] italic leading-[1.6] [&_p]:m-0 [&_p]:mb-0 [&_p]:p-0"
       {...props}
     />
   ),
   img: (props: any) => <ZoomableImage src={props.src} alt={props.alt} />,
   table: (props: any) => (
-    <div className="my-8 overflow-x-auto rounded-[8px] border border-[#e0e0e0] shadow-sm">
+    <div className="my-8 overflow-x-auto rounded-[6px] border border-[#d4d4d8]">
       <table
         className="w-full text-left text-sm border-collapse bg-[#ffffff]"
         {...props}
@@ -112,28 +115,28 @@ const components = {
   ),
   thead: (props: any) => (
     <thead
-      className="bg-[#1a1a1a] text-[#ffffff] font-bold uppercase tracking-wider text-xs"
+      className="bg-[#09090b] text-[#99e600] font-bold uppercase tracking-wider text-xs"
       {...props}
     />
   ),
   tbody: (props: any) => (
-    <tbody className="divide-y divide-[#eeeeee]" {...props} />
+    <tbody className="divide-y divide-[#e4e4e7]" {...props} />
   ),
   tr: (props: any) => (
-    <tr className="hover:bg-[#f9f9f9] transition-colors" {...props} />
+    <tr className="hover:bg-[#f7fee7]/50 transition-colors" {...props} />
   ),
   th: (props: any) => (
     <th
-      className="px-5 py-3.5 text-[#ffffff] font-bold border-b border-[#333333]"
+      className="px-5 py-3.5 text-[#99e600] font-bold border-b border-[#27272a]"
       {...props}
     />
   ),
   td: (props: any) => (
-    <td className="px-5 py-4 text-[#333333] leading-relaxed" {...props} />
+    <td className="px-5 py-4 text-[#27272a] leading-relaxed" {...props} />
   ),
   pre: (props: any) => (
     <pre
-      className="bg-[#1a1a1a] text-[#ffffff] p-3.5 sm:p-5 rounded-[6px] overflow-x-auto mb-6 text-xs sm:text-sm border border-[#333333] shadow-md font-mono"
+      className="bg-[#09090b] text-[#ffffff] p-4 sm:p-5 rounded-[6px] overflow-x-auto mb-6 text-xs sm:text-sm border border-[#27272a] font-mono"
       {...props}
     />
   ),
@@ -177,10 +180,13 @@ export default async function ProjectPage({
   const resolvedParams = await params;
   const { slug } = resolvedParams;
 
-  const project = projectsData.find((p) => p.slug === slug);
+  const projectIndex = projectsData.findIndex((p) => p.slug === slug);
+  const project = projectsData[projectIndex];
   if (!project) {
     notFound();
   }
+  const projectNum = String(projectIndex + 1).padStart(2, "0");
+  const nextProject = projectsData[(projectIndex + 1) % projectsData.length];
 
   const filePath = path.join(
     process.cwd(),
@@ -197,35 +203,61 @@ export default async function ProjectPage({
   const { content: mdxSource, data: frontmatterData } = matter(fileContent);
 
   return (
-    <div className="w-full bg-[#ffffff] min-h-screen text-[#1a1a1a]">
-      {/* Hero Header */}
-      <header className="w-full bg-[#000000] text-[#ffffff] py-10 sm:py-14 md:py-[80px] px-4 sm:px-6 md:px-12 border-b border-[#5e5e5e]">
-        <div className="max-w-[800px] mx-auto w-full flex flex-col items-start">
-          <Link
-            href="/#projects"
-            className="text-[#ffffff] hover:text-[#76b900] text-sm font-semibold inline-flex items-center transition-colors mb-6 sm:mb-8 md:mb-12"
-          >
-            <ArrowLeft className="mr-2 h-4 w-4" />
-            Back to Projects
-          </Link>
+    <div className="w-full bg-[#fafaf5] min-h-screen text-[#1a1a1a] relative">
+      {/* Halftone & Orbital Dark Case Study Header */}
+      <header className="w-full bg-[#000000] text-[#ffffff] py-12 sm:py-16 md:py-[84px] px-4 sm:px-6 md:px-12 border-b border-[#1f1f23] relative overflow-hidden">
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute -top-24 right-[-10%] w-[520px] h-[520px] rounded-full bg-[#76b900]/[0.08] blur-[110px]"
+        />
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute top-0 right-0 w-full md:w-[55%] h-full bg-halftone-lime halftone-fade-corner opacity-40"
+        />
+        <div
+          aria-hidden="true"
+          className="pointer-events-none hidden md:block absolute -right-24 -bottom-24 w-80 h-80 rounded-full border border-[#99e600]/20"
+        />
 
-          <h1 className="text-3xl sm:text-4xl md:text-5xl font-extrabold tracking-tight mb-3">
+        <div className="max-w-[860px] mx-auto w-full flex flex-col items-start relative z-10">
+          <div className="flex items-center justify-between w-full gap-4 mb-8 sm:mb-10">
+            <Link
+              href="/projects"
+              className="text-zinc-200 hover:text-[#09090b] bg-[#0c0c0e] hover:bg-[#99e600] border border-[#27272a] hover:border-[#99e600] text-xs font-bold uppercase tracking-wider inline-flex items-center gap-2 px-4 py-2 rounded-full transition-all group"
+            >
+              <ArrowLeft className="h-4 w-4 group-hover:-translate-x-1 transition-transform" />
+              <span>All Projects</span>
+            </Link>
+
+            <span className="text-xs font-black tabular-nums px-2.5 py-1 rounded-[2px] bg-[#99e600] text-[#09090b]">
+              CASE STUDY · {projectNum}
+            </span>
+          </div>
+
+          <div className="flex items-center gap-2 mb-2">
+            <SparkleStar size={16} color="#99e600" className="animate-sparkle" />
+            <span className="text-xs font-extrabold uppercase tracking-widest text-[#99e600]">
+              Architecture &amp; Engineering
+            </span>
+          </div>
+
+          <h1 className="text-3xl sm:text-4xl md:text-5xl font-extrabold tracking-tight mb-3 m-0">
             {project.title}
           </h1>
 
           {project.tagline && (
-            <p className="text-base sm:text-lg font-normal italic text-[#a1a1aa] mb-4 sm:mb-6">
+            <p className="text-xs sm:text-sm font-semibold uppercase tracking-wider text-zinc-400 mb-5 m-0">
               {project.tagline}
             </p>
           )}
 
-          <div className="text-base sm:text-lg leading-relaxed text-[rgba(255,255,255,0.75)] mb-6 sm:mb-8 max-w-prose">
+          <div className="text-base sm:text-lg leading-relaxed text-zinc-300 mb-6 max-w-prose">
             <ReactMarkdown
               components={{
                 strong: ({ node, ...props }) => (
                   <span
                     {...props}
-                    className="inline-flex items-center font-semibold text-xs sm:text-sm text-[#76b900] bg-[#141417] border border-[#27272a] px-2 py-0.5 rounded-[2px] tabular-nums mx-0.5 shadow-sm"
+                    className="inline-flex items-center font-bold text-xs sm:text-sm text-[#99e600] bg-[#84cc16]/10 border border-[#84cc16]/35 px-2 py-0.5 rounded-[2px] tabular-nums mx-0.5"
                   />
                 ),
                 p: ({ node, ...props }) => <span {...props} />,
@@ -235,16 +267,30 @@ export default async function ProjectPage({
             </ReactMarkdown>
           </div>
 
-          <div className="flex flex-col sm:flex-row gap-3 sm:gap-4 items-stretch sm:items-center w-full sm:w-auto">
+          {/* Tech Stack Pills inside Hero */}
+          {project.tech && project.tech.length > 0 && (
+            <div className="flex flex-wrap gap-2 mb-7">
+              {project.tech.map((tech: string, index: number) => (
+                <span
+                  key={index}
+                  className="bg-[#0c0c0e] border border-[#27272a] text-zinc-300 text-xs font-medium px-3 py-1 rounded-full"
+                >
+                  {tech}
+                </span>
+              ))}
+            </div>
+          )}
+
+          <div className="flex flex-wrap gap-3 items-center">
             {project.github && (
               <a
                 href={project.github}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="bg-[#1a1a1a] text-[#ffffff] hover:bg-[#333333] border border-[#5e5e5e] text-xs sm:text-sm font-semibold px-5 py-2.5 rounded-[4px] transition-colors inline-flex items-center justify-center"
+                className="bg-[#0c0c0e] text-zinc-200 hover:text-[#99e600] border border-[#27272a] hover:border-[#99e600] text-xs sm:text-sm font-semibold px-5 h-[44px] rounded-full transition-all inline-flex items-center justify-center gap-2"
               >
-                <VscGithub className="mr-2 h-4 w-4 text-[#76b900]" />
-                See Code
+                <VscGithub className="h-4 w-4 text-[#99e600]" />
+                <span>Source Code</span>
               </a>
             )}
             {project.live && (
@@ -252,48 +298,77 @@ export default async function ProjectPage({
                 href={project.live}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="bg-[#76b900] text-[#000000] hover:bg-[#5a8d00] text-xs sm:text-sm font-semibold px-5 py-2.5 rounded-[4px] transition-colors inline-flex items-center justify-center"
+                className="group/btn relative overflow-hidden bg-gradient-to-r from-[#84cc16] via-[#99e600] to-[#a3e635] text-[#09090b] text-xs sm:text-sm font-black uppercase tracking-wider px-6 h-[44px] rounded-full transition-all inline-flex items-center justify-center gap-2 border border-[#bef264]/70"
               >
-                <RxExternalLink className="mr-2 h-4 w-4" />
-                Live Demo
+                <span
+                  aria-hidden="true"
+                  className="pointer-events-none absolute inset-0 bg-halftone-node opacity-40"
+                />
+                <RxExternalLink className="relative z-10 h-4 w-4" />
+                <span className="relative z-10">Live Demo</span>
               </a>
             )}
           </div>
         </div>
       </header>
 
-      {/* Content Body */}
-      <div className="max-w-[800px] mx-auto w-full px-4 sm:px-6 py-8 sm:py-12 md:py-[80px]">
-        {/* Tech Stack Banner */}
-        {project.tech && project.tech.length > 0 && (
-          <div className="flex flex-wrap gap-2 mb-8 sm:mb-10 p-4 sm:p-6 bg-[#f8f9fa] border border-[#e2e8f0] rounded-[6px] shadow-sm">
-            <span className="font-bold text-[#1a1a1a] mr-2 text-xs sm:text-sm self-center">Tech Stack:</span>
-            {project.tech.map((tech: string, index: number) => (
-              <span
-                key={index}
-                className="text-[#1a1a1a] text-xs font-semibold bg-[#ffffff] border border-[#cbd5e1] px-2.5 py-1 rounded-[4px]"
+      {/* Warm Paper-Grain Reading Body */}
+      <div className="relative overflow-hidden">
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-0 bg-paper-grain"
+        />
+        <div className="max-w-[860px] mx-auto w-full px-4 sm:px-6 py-10 sm:py-14 md:py-[72px] relative z-10">
+          {/* Stats Component */}
+          {frontmatterData && frontmatterData.stats && (
+            <ProjectMetrics metrics={frontmatterData.stats} />
+          )}
+
+          <article className="prose prose-lg max-w-none">
+            <ReactMarkdown
+              remarkPlugins={[remarkGfm, remarkMath]}
+              rehypePlugins={[rehypeHighlight, rehypeKatex]}
+              components={components}
+            >
+              {mdxSource}
+            </ReactMarkdown>
+          </article>
+
+          {/* Next Case Study Navigation Card */}
+          {nextProject && nextProject.slug !== project.slug && (
+            <div className="mt-16 pt-10 border-t border-[#e4e4dc]">
+              <Link
+                href={`/projects/${nextProject.slug}`}
+                className="group flex flex-col sm:flex-row sm:items-center justify-between gap-4 p-6 sm:p-8 bg-[#09090b] text-white border border-[#27272a] hover:border-[#99e600] rounded-[6px] relative overflow-hidden transition-colors"
               >
-                {tech}
-              </span>
-            ))}
-          </div>
-        )}
-
-        {/* Stats Component */}
-        {frontmatterData && frontmatterData.stats && (
-          <ProjectMetrics metrics={frontmatterData.stats} />
-        )}
-
-        <article className="prose prose-lg max-w-none">
-          <ReactMarkdown
-            remarkPlugins={[remarkGfm, remarkMath]}
-            rehypePlugins={[rehypeHighlight, rehypeKatex]}
-            components={components}
-          >
-            {mdxSource}
-          </ReactMarkdown>
-        </article>
+                <div
+                  aria-hidden="true"
+                  className="pointer-events-none absolute inset-0 bg-halftone-lime-dense halftone-fade-corner opacity-40 group-hover:opacity-75 transition-opacity"
+                />
+                <div className="relative z-10 flex flex-col gap-1">
+                  <span className="text-xs font-extrabold uppercase tracking-widest text-[#99e600]">
+                    Next Case Study
+                  </span>
+                  <span className="text-xl sm:text-2xl font-extrabold tracking-tight group-hover:text-[#99e600] transition-colors">
+                    {nextProject.title}
+                  </span>
+                  {nextProject.tagline && (
+                    <span className="text-xs text-zinc-400 uppercase tracking-wider">
+                      {nextProject.tagline}
+                    </span>
+                  )}
+                </div>
+                <span className="relative z-10 inline-flex items-center gap-2 bg-[#99e600] text-[#09090b] font-black text-xs uppercase tracking-wider px-5 h-[40px] rounded-full w-fit shrink-0">
+                  <span>Read</span>
+                  <LuArrowUpRight className="h-4 w-4 stroke-[2.5] group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" />
+                </span>
+              </Link>
+            </div>
+          )}
+        </div>
       </div>
+
+      <Footer />
     </div>
   );
 }

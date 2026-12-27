@@ -163,6 +163,20 @@ export const certificationsData: Certification[] = [
     url: "https://learn.nvidia.com/certificates?id=d8hqtgKqSeqK8lHoQ5Z0GA",
   },
   {
+    name: "Deep Learning - IIT Ropar",
+    issuer: "NPTEL",
+    date: "2026-10-01",
+    url: "https://nptel.ac.in/verify/NOC-G1F5-MJGS-K0WXX",
+    highlight: "Top 5% among 8,000+",
+  },
+  {
+    name: "Introduction to Soft Computing",
+    issuer: "NPTEL",
+    date: "2026-03-01",
+    url: "https://nptel.ac.in/noc/E_Certificate/NOC26CS44S55280033903161188",
+    highlight: "Top 1% among 1,400+",
+  },
+  {
     name: "Complete Data Science, Machine Learning, DL, NLP Bootcamp",
     issuer: "Udemy",
     date: "2025-12-01",

@@ -1,7 +1,7 @@
-'use client';
+"use client";
+
 import { cn } from "@/lib/utils";
 import type { ReactNode } from "react";
-import { motion } from 'framer-motion';
 
 type SectionProps = {
   id: string;
@@ -11,15 +11,11 @@ type SectionProps = {
 
 export function Section({ id, className, children }: SectionProps) {
   return (
-    <motion.section
+    <section
       id={id}
-      className={cn("py-16 border-none", className)}
-      initial={{ opacity: 0, y: 20 }}
-      whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, amount: 0.2 }}
-      transition={{ duration: 0.5 }}
+      className={cn("py-16 md:py-20 relative overflow-hidden", className)}
     >
-      <div className="px-0">{children}</div>
-    </motion.section>
+      <div className="px-0 relative z-10">{children}</div>
+    </section>
   );
 }
