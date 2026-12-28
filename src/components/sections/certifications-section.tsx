@@ -13,7 +13,7 @@ import {
   TooltipProvider,
 } from "@/components/ui/tooltip";
 import { gsap, useGSAP } from "@/lib/gsap";
-import { SparkleStar } from "@/components/motion/orbital-graphics";
+import { HalftoneNodeBadge, SparkleStar } from "@/components/motion/orbital-graphics";
 
 export function CertificationsSection() {
   const containerRef = useRef<HTMLDivElement>(null);
@@ -104,13 +104,10 @@ export function CertificationsSection() {
                           </span>
                         </div>
 
-                        <span className="inline-flex items-center gap-1 text-xs font-bold text-[#5a8d00] opacity-75 group-hover:opacity-100 transition-opacity">
-                          <span className="hidden sm:inline">Verify</span>
-                          <LuArrowUpRight
-                            className="h-4 w-4 shrink-0 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
-                            aria-hidden="true"
-                          />
-                        </span>
+                        <LuArrowUpRight
+                          className="h-4.5 w-4.5 shrink-0 text-[#5a8d00] opacity-75 group-hover:opacity-100 transition-all duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+                          aria-hidden="true"
+                        />
                       </div>
 
                       {/* Bottom Row: Certificate Title & Optional Rank Highlight */}
@@ -120,9 +117,12 @@ export function CertificationsSection() {
                         </h3>
 
                         {cert.highlight && (
-                          <span className="inline-flex items-center w-fit text-xs font-bold tabular-nums text-[#2d5a00] bg-[#f7fee7] border border-[#bef264] px-2.5 py-0.5 rounded-[2px]">
-                            {cert.highlight}
-                          </span>
+                          <div className="pt-0.5">
+                            <HalftoneNodeBadge
+                              label={cert.highlight}
+                              tilt="-rotate-2"
+                            />
+                          </div>
                         )}
                       </div>
                     </Link>

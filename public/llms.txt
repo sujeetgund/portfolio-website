@@ -25,15 +25,18 @@ Outside work, I ship ambitious side projects: an agentic email processing SaaS, 
 - MailMind — Agentic Email Processing & HITL Engine: Automates inbox operations with intent classification (96.5% accuracy), RAG draft generation, and PostgreSQL-persisted Human-in-the-Loop approval checkpoints (88% operational time reduction). (LangGraph, FastAPI, Resend, Groq, FAISS, PostgreSQL) - https://github.com/sujeetgund/mailmind - https://sujeetgund.in/projects/mailmind
 
 ## Skills
-- Languages & Databases: Python, TypeScript, PostgreSQL, MongoDB
-- AI/ML: LangGraph, LangChain, RAG Systems, pgvector, PyTorch, NLP, Agentic AI
-- Backend & Infrastructure: FastAPI, Next.js, Docker, BullMQ, AWS, GCP, GitHub Actions
+- AI & Agentic Systems: LangGraph, Agentic AI, RAG Systems, pgvector, LangChain, PyTorch, NLP
+- Databases & Vector Storage: PostgreSQL, pgvector, MongoDB
+- Backend & Runtime: FastAPI, Python, BullMQ, Next.js
+- Cloud, DevOps & Languages: Docker, AWS, GCP, GitHub Actions, TypeScript
 
 ## Education
 - VIT Bhopal University: Integrated M.Tech in Artificial Intelligence (Sep 2023 - Mar 2028), CGPA: 9.33
 
 ## Certifications
 - Building RAG Agents with LLMs (NVIDIA, Oct 2026)
+- Deep Learning - IIT Ropar (NPTEL, Oct 2026, Top 5% among 8,000+)
+- Introduction to Soft Computing (NPTEL, Mar 2026, Top 1% among 1,400+)
 - Complete Data Science, Machine Learning, DL, NLP Bootcamp (Udemy, Dec 2025)
 - Applied Machine Learning in Python (University of Michigan, Dec 2024)
 - Supervised Machine Learning: Regression and Classification (DeepLearning.AI, Jul 2023)

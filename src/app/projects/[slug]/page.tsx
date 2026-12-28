@@ -260,7 +260,7 @@ export default async function ProjectPage({
                 strong: ({ node, ...props }) => (
                   <span
                     {...props}
-                    className="inline-flex items-center font-bold text-xs sm:text-sm text-[#99e600] bg-[#84cc16]/10 border border-[#84cc16]/35 px-2 py-0.5 rounded-[2px] tabular-nums mx-0.5"
+                    className="inline box-decoration-clone font-bold text-xs sm:text-sm text-[#99e600] bg-[#84cc16]/10 border border-[#84cc16]/35 px-1.5 py-[1px] rounded-[2px] tabular-nums"
                   />
                 ),
                 p: ({ node, ...props }) => <span {...props} />,

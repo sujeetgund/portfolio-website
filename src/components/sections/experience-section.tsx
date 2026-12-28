@@ -188,7 +188,7 @@ export function ExperienceSection() {
                                     strong: ({ node, ...props }) => (
                                       <span
                                         {...props}
-                                        className="inline-flex items-center font-bold text-xs sm:text-sm text-[#2d5a00] bg-[#f7fee7] border border-[#bef264] px-1.5 py-0.5 rounded-[2px] tabular-nums mx-0.5"
+                                        className="inline box-decoration-clone font-bold text-xs sm:text-sm text-[#2d5a00] bg-[#f7fee7] border border-[#bef264] px-1.5 py-[1px] rounded-[2px] tabular-nums"
                                       />
                                     ),
                                     p: ({ node, ...props }) => (
