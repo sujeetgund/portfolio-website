@@ -3,6 +3,7 @@
 import { useRef } from "react";
 import Link from "next/link";
 import { navLinks, profileData } from "@/lib/data";
+import { ConnectLink } from "@/components/connect-link";
 import { ArrowUpRight, ArrowUp } from "lucide-react";
 import { gsap, useGSAP } from "@/lib/gsap";
 import { KineticHighlight } from "@/components/motion/orbital-graphics";
@@ -47,10 +48,6 @@ export function Footer() {
   const scrollToTop = () => {
     window.scrollTo({ top: 0, behavior: "smooth" });
   };
-
-  const linkedInContact = profileData.contacts.find(
-    (c) => c.label === "LinkedIn"
-  );
 
   return (
     <footer
@@ -107,12 +104,7 @@ export function Footer() {
               ))}
             </div>
 
-            <Link
-              href={
-                linkedInContact?.value || "https://linkedin.com/in/sujeetgund"
-              }
-              target="_blank"
-              rel="noopener noreferrer"
+            <ConnectLink
               className="group relative overflow-hidden bg-gradient-to-r from-[#84cc16] via-[#99e600] to-[#a3e635] text-[#09090b] text-xs sm:text-sm font-black uppercase tracking-wider px-6 h-[44px] rounded-full transition-all duration-200 hover:-translate-y-0.5 inline-flex items-center justify-center gap-2 shrink-0 border border-[#bef264]/70"
             >
               <span
@@ -121,7 +113,7 @@ export function Footer() {
               />
               <span className="relative z-10">Let&apos;s Connect</span>
               <ArrowUpRight className="relative z-10 h-4 w-4 stroke-[2.5] group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" />
-            </Link>
+            </ConnectLink>
           </div>
         </div>
 

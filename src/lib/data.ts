@@ -52,7 +52,7 @@ export const aboutData: AboutData = {
   ],
   stats: [
     { value: "15+", label: "Advanced AI Projects" },
-    { value: "9.33", label: "University CGPA" },
+    { value: "9.35", label: "University CGPA" },
     { value: "5+", label: "RAG Pipelines Built" },
   ],
 };
@@ -208,9 +208,23 @@ export const educationData: Education[] = [
     degree: "Integrated M.Tech in Artificial Intelligence",
     startDate: "2023-09-01",
     endDate: "2028-03-01",
-    details: "CGPA: 9.33",
+    details: "CGPA: 9.35",
   },
 ];
+
+const primaryEmail = (
+  profileData.contacts.find((c) => c.label === "Email")?.value ||
+  "mailto:sujeetgund@gmail.com"
+).replace(/^mailto:/i, "");
+
+const emailSubject = "Reaching out from your portfolio (sujeetgund.in)";
+const emailBody =
+  "Hi Sujeet,\n\nI came across your portfolio and would like to connect regarding ...\n\nBest,";
+
+export const connectEmailAddress = primaryEmail;
+export const connectMailtoUrl = `mailto:${primaryEmail}?subject=${encodeURIComponent(
+  emailSubject
+)}&body=${encodeURIComponent(emailBody)}`;
 
 export const navLinks: NavLink[] = [
   { label: "Home", href: "/" },

@@ -4,6 +4,7 @@ import React, { useState, useEffect } from "react";
 import Link from "next/link";
 import { Menu, X, ArrowUpRight } from "lucide-react";
 import { navLinks, profileData } from "@/lib/data";
+import { ConnectLink } from "@/components/connect-link";
 
 const Navbar: React.FC = () => {
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
@@ -31,10 +32,6 @@ const Navbar: React.FC = () => {
       document.body.style.overflow = "";
     }
   }, [isMobileMenuOpen]);
-
-  const linkedInLink =
-    profileData.contacts.find((c) => c.label === "LinkedIn")?.value ||
-    "https://linkedin.com/in/sujeetgund";
 
   return (
     <>
@@ -64,10 +61,7 @@ const Navbar: React.FC = () => {
 
           {/* Desktop Right Cluster (Halftone Electric-Lime CTA) */}
           <div className="hidden lg:flex items-center shrink-0">
-            <Link
-              href={linkedInLink}
-              target="_blank"
-              rel="noopener noreferrer"
+            <ConnectLink
               className="group relative overflow-hidden bg-gradient-to-r from-[#84cc16] to-[#99e600] text-[#09090b] font-black text-xs uppercase tracking-wider px-5 h-[38px] rounded-full inline-flex items-center gap-1.5 transition-all duration-200 hover:-translate-y-0.5 border border-[#bef264]/70"
             >
               <span
@@ -76,20 +70,17 @@ const Navbar: React.FC = () => {
               />
               <span className="relative z-10">Let&apos;s Connect</span>
               <ArrowUpRight className="relative z-10 h-4 w-4 stroke-[2.5] group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" />
-            </Link>
+            </ConnectLink>
           </div>
 
           {/* Mobile / Tablet Controls */}
           <div className="flex items-center gap-2.5 lg:hidden">
-            <Link
-              href={linkedInLink}
-              target="_blank"
-              rel="noopener noreferrer"
+            <ConnectLink
               className="hidden sm:inline-flex bg-[#99e600] hover:bg-[#a3e635] text-[#09090b] font-extrabold text-xs uppercase tracking-wider px-4 h-[36px] rounded-full items-center gap-1 transition-colors"
             >
               <span>Connect</span>
               <ArrowUpRight className="h-3.5 w-3.5 stroke-[2.5]" />
-            </Link>
+            </ConnectLink>
             <button
               className="inline-flex items-center gap-2 h-[38px] px-3.5 rounded-full bg-[#0c0c0e] border border-[#27272a] text-zinc-200 hover:text-[#99e600] hover:border-[#99e600] transition-colors cursor-pointer"
               onClick={() => setIsMobileMenuOpen(true)}
@@ -214,10 +205,7 @@ const Navbar: React.FC = () => {
               ))}
             </div>
 
-            <Link
-              href={linkedInLink}
-              target="_blank"
-              rel="noopener noreferrer"
+            <ConnectLink
               className="group relative overflow-hidden bg-gradient-to-r from-[#84cc16] via-[#99e600] to-[#a3e635] text-[#09090b] text-xs sm:text-sm font-black uppercase tracking-wider h-[46px] rounded-full transition-all inline-flex items-center justify-center gap-2 w-full border border-[#bef264]/70"
               onClick={() => setIsMobileMenuOpen(false)}
             >
@@ -227,7 +215,7 @@ const Navbar: React.FC = () => {
               />
               <span className="relative z-10">Let&apos;s Connect</span>
               <ArrowUpRight className="relative z-10 h-4 w-4 stroke-[2.5]" />
-            </Link>
+            </ConnectLink>
           </div>
         </div>
       </aside>

@@ -31,7 +31,7 @@ Outside work, I ship ambitious side projects: an agentic email processing SaaS, 
 - Cloud, DevOps & Languages: Docker, AWS, GCP, GitHub Actions, TypeScript
 
 ## Education
-- VIT Bhopal University: Integrated M.Tech in Artificial Intelligence (Sep 2023 - Mar 2028), CGPA: 9.33
+- VIT Bhopal University: Integrated M.Tech in Artificial Intelligence (Sep 2023 - Mar 2028), CGPA: 9.35
 
 ## Certifications
 - Building RAG Agents with LLMs (NVIDIA, Oct 2026)

@@ -11,44 +11,12 @@ import { projectsData } from "@/lib/data";
 import { gsap, useGSAP } from "@/lib/gsap";
 import {
   KineticHighlight,
+  MotionTicks,
   SparkleStar,
 } from "@/components/motion/orbital-graphics";
 
 const FILTERS = ["All", "FastAPI", "Next.js", "pgvector"] as const;
 type FilterOption = (typeof FILTERS)[number];
-
-/**
- * Subtle halftone + orbital atmosphere layered behind real project content (no empty illustration boxes).
- */
-function ProjectAtmosphere({ slug }: { slug: string }) {
-  if (slug === "grounded-ai") {
-    return (
-      <>
-        <div className="pointer-events-none absolute -top-12 -left-12 w-72 h-72 bg-[radial-gradient(circle,rgba(153,230,0,0.22)_0%,transparent_72%)]" />
-        <div className="pointer-events-none absolute inset-0 bg-halftone-lime-dense halftone-fade-corner opacity-45 group-hover:opacity-75 transition-opacity duration-300" />
-        <div className="pointer-events-none absolute -right-14 -bottom-14 w-48 h-48 rounded-full border border-[#99e600]/25 animate-orbit-slow" />
-      </>
-    );
-  }
-
-  if (slug === "rzp-merchant") {
-    return (
-      <>
-        <div className="pointer-events-none absolute -top-12 -left-12 w-72 h-72 bg-[radial-gradient(circle,rgba(6,182,212,0.18)_0%,rgba(153,230,0,0.14)_50%,transparent_75%)]" />
-        <div className="pointer-events-none absolute inset-0 bg-halftone-lime halftone-fade-corner opacity-45 group-hover:opacity-75 transition-opacity duration-300" />
-        <div className="pointer-events-none absolute -right-12 -bottom-12 w-44 h-44 rounded-full border border-cyan-400/25 animate-orbit-slow" />
-      </>
-    );
-  }
-
-  return (
-    <>
-      <div className="pointer-events-none absolute -top-12 -left-12 w-64 h-64 bg-[radial-gradient(circle,rgba(245,158,11,0.18)_0%,rgba(153,230,0,0.14)_55%,transparent_75%)]" />
-      <div className="pointer-events-none absolute inset-0 bg-halftone-lime halftone-fade-corner opacity-45 group-hover:opacity-75 transition-opacity duration-300" />
-      <div className="pointer-events-none absolute -right-12 -bottom-12 w-44 h-44 rounded-full border border-[#99e600]/25 animate-orbit-slow" />
-    </>
-  );
-}
 
 export function ProjectsPage() {
   const pageRef = useRef<HTMLDivElement>(null);
@@ -104,14 +72,10 @@ export function ProjectsPage() {
       ref={pageRef}
       className="w-full bg-[#000000] text-[#ffffff] font-body min-h-screen relative overflow-hidden"
     >
-      {/* Ambient Electric-Lime Glow + Halftone Backdrop */}
+      {/* Crisp Halftone Corner Dot-Matrix (No blurry blobs) */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute -top-24 right-[-8%] w-[520px] h-[520px] rounded-full bg-[#76b900]/[0.07] blur-[120px]"
-      />
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute top-0 right-0 w-full md:w-[55%] h-[420px] bg-halftone-lime halftone-fade-corner opacity-35"
+        className="pointer-events-none absolute top-0 right-0 w-full md:w-[50%] h-[380px] bg-halftone-lime halftone-fade-corner opacity-30"
       />
 
       <div className="max-w-[1280px] mx-auto w-full px-4 sm:px-6 md:px-12 pt-24 sm:pt-28 md:pt-32 pb-24 relative z-10">
@@ -185,22 +149,26 @@ export function ProjectsPage() {
           </div>
         </div>
 
-        {/* Asymmetric Information-Dense Layout: Full-Width Spotlight (01) + 2-Column Split (02, 03) */}
+        {/* Color-Blocked & Architectural-Grid Archive Layout */}
         <div className="flex flex-col gap-6">
           {spotlightProject && (
             <div
               data-archive-card
               className="bg-[#09090b] border border-[#1f1f23] hover:border-[#99e600] rounded-[6px] group transition-colors duration-300 overflow-hidden grid grid-cols-1 lg:grid-cols-12"
             >
-              {/* Left 5 Cols: Identity, Index & Atmospheric Backdrop (Compact, zero dead space) */}
-              <div className="lg:col-span-5 bg-[#050507] p-6 sm:p-8 border-b lg:border-b-0 lg:border-r border-[#1f1f23] flex flex-col justify-between gap-6 relative overflow-hidden">
-                <ProjectAtmosphere slug={spotlightProject.slug} />
+              {/* Left 5 Cols: Electric-Lime Color-Blocked Identity Panel (Zero blurry bg) */}
+              <div className="lg:col-span-5 bg-gradient-to-br from-[#bef264] via-[#99e600] to-[#84cc16] text-[#09090b] p-6 sm:p-8 flex flex-col justify-between gap-8 relative overflow-hidden">
+                {/* Crisp halftone dot edge shading */}
+                <div
+                  aria-hidden="true"
+                  className="pointer-events-none absolute inset-0 bg-halftone-node opacity-45"
+                />
 
                 <div className="relative z-10 flex items-center justify-between">
-                  <span className="text-xs font-black tabular-nums px-2.5 py-1 rounded-[2px] bg-[#99e600] text-[#09090b]">
+                  <span className="text-xs font-black tabular-nums px-2.5 py-1 rounded-[2px] bg-[#09090b] text-[#99e600]">
                     01
                   </span>
-                  <span className="text-[11px] font-bold uppercase tracking-widest text-zinc-400">
+                  <span className="text-[11px] font-black uppercase tracking-widest text-[#09090b]/80">
                     Featured System
                   </span>
                 </div>
@@ -208,13 +176,13 @@ export function ProjectsPage() {
                 <div className="relative z-10 flex flex-col gap-2">
                   <Link
                     href={`/projects/${spotlightProject.slug}`}
-                    className="group/title inline-flex items-center gap-2 text-2xl sm:text-3xl font-extrabold tracking-tight text-white hover:text-[#99e600] transition-colors w-fit m-0"
+                    className="group/title inline-flex items-center gap-2 text-2xl sm:text-3xl font-black tracking-tight text-[#09090b] hover:opacity-80 transition-opacity w-fit m-0"
                   >
                     <span>{spotlightProject.title}</span>
-                    <LuArrowUpRight className="h-6 w-6 text-[#99e600] opacity-80 group-hover/title:opacity-100 group-hover/title:translate-x-0.5 group-hover/title:-translate-y-0.5 transition-all" />
+                    <LuArrowUpRight className="h-6 w-6 text-[#09090b] stroke-[2.5] group-hover/title:translate-x-0.5 group-hover/title:-translate-y-0.5 transition-transform" />
                   </Link>
                   {spotlightProject.tagline && (
-                    <p className="text-xs sm:text-sm font-semibold text-zinc-400 uppercase tracking-wider m-0">
+                    <p className="text-xs sm:text-sm font-bold text-[#09090b]/80 uppercase tracking-wider m-0">
                       {spotlightProject.tagline}
                     </p>
                   )}
@@ -222,7 +190,7 @@ export function ProjectsPage() {
               </div>
 
               {/* Right 7 Cols: Description, Stack & Pill CTAs */}
-              <div className="lg:col-span-7 p-6 sm:p-8 flex flex-col justify-between gap-6">
+              <div className="lg:col-span-7 p-6 sm:p-8 flex flex-col justify-between gap-6 bg-[#09090b]">
                 <div className="flex flex-col gap-4">
                   <div className="text-sm sm:text-base leading-relaxed text-[#d4d4d8] m-0">
                     <ReactMarkdown
@@ -296,7 +264,7 @@ export function ProjectsPage() {
             </div>
           )}
 
-          {/* Secondary Projects: 2-Column Compact Editorial Cards */}
+          {/* Secondary Projects: Crisp Architectural-Grid Cards (No blurry radial bg) */}
           {secondaryProjects.length > 0 && (
             <div
               className={`grid grid-cols-1 ${
@@ -312,14 +280,25 @@ export function ProjectsPage() {
                     data-archive-card
                     className="bg-[#09090b] border border-[#1f1f23] hover:border-[#99e600] rounded-[6px] group transition-colors duration-300 flex flex-col justify-between overflow-hidden"
                   >
-                    {/* Compact Textured Title Header */}
-                    <div className="bg-[#050507] p-6 sm:p-7 border-b border-[#1f1f23] relative overflow-hidden">
-                      <ProjectAtmosphere slug={project.slug} />
+                    {/* Crisp Hairline-Grid Title Header */}
+                    <div className="bg-[#0c0c0e] p-6 sm:p-7 border-b border-[#1f1f23] relative overflow-hidden">
+                      <div
+                        aria-hidden="true"
+                        className="pointer-events-none absolute inset-0 bg-[linear-gradient(to_right,rgba(255,255,255,0.035)_1px,transparent_1px),linear-gradient(to_bottom,rgba(255,255,255,0.035)_1px,transparent_1px)] bg-[size:24px_24px]"
+                      />
+                      <div
+                        aria-hidden="true"
+                        className="pointer-events-none absolute top-0 right-0 w-44 h-full bg-halftone-lime halftone-fade-corner opacity-25 group-hover:opacity-65 transition-opacity duration-300"
+                      />
 
                       <div className="relative z-10 flex items-center justify-between mb-4">
                         <span className="text-xs font-black tabular-nums px-2.5 py-0.5 rounded-[2px] bg-[#99e600] text-[#09090b]">
                           {projectNum}
                         </span>
+                        <MotionTicks
+                          color="#99e600"
+                          className="scale-75 opacity-35 group-hover:opacity-90 transition-opacity"
+                        />
                       </div>
 
                       <div className="relative z-10 flex flex-col gap-1.5">
@@ -347,7 +326,7 @@ export function ProjectsPage() {
                               strong: ({ node, ...props }) => (
                                 <span
                                   {...props}
-                                  className="inline-flex items-center font-bold text-xs sm:text-sm text-[#99e600] bg-[#84cc16]/10 border border-[#84cc16]/35 px-2 py-0.5 rounded-[2px] tabular-nums mx-0.5"
+                                  className="inline box-decoration-clone font-bold text-xs sm:text-sm text-[#99e600] bg-[#84cc16]/10 border border-[#84cc16]/35 px-1.5 py-[1px] rounded-[2px] tabular-nums"
                                 />
                               ),
                               p: ({ node, ...props }) => <span {...props} />,
